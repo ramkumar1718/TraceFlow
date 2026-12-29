@@ -12,5 +12,9 @@ public interface ShipmentRiskRepository
         extends JpaRepository<ShipmentRisk, Long> {
 
     List<ShipmentRisk> findByShipmentId(Long shipmentId);
-
+    boolean existsByTrackingEventId(Long trackingEventId);
+    boolean existsByShipmentIdAndRiskType(
+            Long shipmentId,
+            String riskType
+    );
 }

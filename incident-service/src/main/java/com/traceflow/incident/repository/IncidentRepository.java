@@ -16,4 +16,6 @@ public interface IncidentRepository extends JpaRepository<Incident, Long> {
 
     List<Incident> findByPriority(String priority);
 
+    boolean existsByRiskId(Long riskId);
+
 }

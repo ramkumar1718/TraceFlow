@@ -24,6 +24,9 @@ public class ShipmentRisk {
     @Column(nullable = false)
     private String description;
 
+    @Column(unique = true)
+    private Long trackingEventId;
+
     @Column(nullable = false)
     private LocalDateTime detectedAt;
 
@@ -46,6 +49,14 @@ public class ShipmentRisk {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public Long getTrackingEventId() {
+        return trackingEventId;
+    }
+
+    public void setTrackingEventId(Long trackingEventId) {
+        this.trackingEventId = trackingEventId;
     }
 
     public Long getShipmentId() {

@@ -71,7 +71,7 @@ public class TrackingEventService {
                         "Shipment not found with ID: " + shipmentId
                 ));
 
-        return trackingEventRepository.findByShipmentId(shipmentId)
+        return trackingEventRepository.findByShipmentIdOrderByEventTimeAsc(shipmentId)
                 .stream()
                 .map(this::mapToResponse)
                 .toList();

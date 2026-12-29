@@ -24,14 +24,15 @@ public class ShipmentService {
 
     // Convert Shipment Entity into Response DTO
     private ShipmentResponse mapToResponse(Shipment shipment) {
-
         return new ShipmentResponse(
                 shipment.getId(),
                 shipment.getTrackingNumber(),
                 shipment.getOrigin(),
                 shipment.getDestination(),
                 shipment.getStatus(),
-                shipment.getExpectedDeliveryDate()
+                shipment.getExpectedDeliveryDate(),
+                shipment.getMinTemperature(),
+                shipment.getMaxTemperature()
         );
     }
 
@@ -72,6 +73,8 @@ public class ShipmentService {
         shipment.setOrigin(request.getOrigin());
         shipment.setDestination(request.getDestination());
         shipment.setStatus(request.getStatus());
+        shipment.setMinTemperature(request.getMinTemperature());
+        shipment.setMaxTemperature(request.getMaxTemperature());
         shipment.setExpectedDeliveryDate(
                 request.getExpectedDeliveryDate());
 
@@ -103,6 +106,8 @@ public class ShipmentService {
         existingShipment.setOrigin(request.getOrigin());
         existingShipment.setDestination(request.getDestination());
         existingShipment.setStatus(request.getStatus());
+        existingShipment.setMinTemperature(request.getMinTemperature());
+        existingShipment.setMaxTemperature(request.getMaxTemperature());
         existingShipment.setExpectedDeliveryDate(
                 request.getExpectedDeliveryDate());
 

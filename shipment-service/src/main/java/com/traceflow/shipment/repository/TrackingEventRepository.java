@@ -10,5 +10,5 @@ import java.util.List;
 public interface TrackingEventRepository
         extends JpaRepository<TrackingEvent, Long> {
 
-    List<TrackingEvent> findByShipmentId(Long shipmentId);
+    List<TrackingEvent> findByShipmentIdOrderByEventTimeAsc(Long shipmentId);
 }

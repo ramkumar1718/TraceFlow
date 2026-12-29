@@ -9,20 +9,31 @@ public class ShipmentResponse {
     private String origin;
     private String destination;
     private String status;
+    private Double minTemperature;
+    private Double maxTemperature;
     private LocalDate expectedDeliveryDate;
 
     public ShipmentResponse() {
     }
 
-    public ShipmentResponse(Long id, String trackingNumber,
-                            String origin, String destination,
-                            String status, LocalDate expectedDeliveryDate) {
+    public ShipmentResponse(
+            Long id,
+            String trackingNumber,
+            String origin,
+            String destination,
+            String status,
+            LocalDate expectedDeliveryDate,
+            Double minTemperature,
+            Double maxTemperature) {
+
         this.id = id;
         this.trackingNumber = trackingNumber;
         this.origin = origin;
         this.destination = destination;
         this.status = status;
         this.expectedDeliveryDate = expectedDeliveryDate;
+        this.minTemperature = minTemperature;
+        this.maxTemperature = maxTemperature;
     }
 
     public Long getId() {
@@ -35,6 +46,22 @@ public class ShipmentResponse {
 
     public String getTrackingNumber() {
         return trackingNumber;
+    }
+
+    public Double getMinTemperature() {
+        return minTemperature;
+    }
+
+    public void setMinTemperature(Double minTemperature) {
+        this.minTemperature = minTemperature;
+    }
+
+    public Double getMaxTemperature() {
+        return maxTemperature;
+    }
+
+    public void setMaxTemperature(Double maxTemperature) {
+        this.maxTemperature = maxTemperature;
     }
 
     public void setTrackingNumber(String trackingNumber) {
@@ -60,6 +87,8 @@ public class ShipmentResponse {
     public String getStatus() {
         return status;
     }
+
+
 
     public void setStatus(String status) {
         this.status = status;
